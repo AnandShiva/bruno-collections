@@ -1,0 +1,53 @@
+info:
+  name: list custom tables
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{DBN_APP_URL}}/v2/sentinel-management/tables/list"
+  headers:
+    - name: User-Agent
+      value: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:149.0) Gecko/20100101 Firefox/149.0
+    - name: Accept
+      value: application/json, text/plain, */*
+    - name: Accept-Language
+      value: en-US,en;q=0.9
+    - name: Accept-Encoding
+      value: gzip, deflate, br, zstd
+    - name: Content-Type
+      value: application/json
+    - name: authorization
+      value: Bearer {{DBN_AUTH_TOKEN}}
+    - name: Origin
+      value: "{{DBN_APP_URL}}"
+    - name: DNT
+      value: "1"
+    - name: Connection
+      value: keep-alive
+    - name: Referer
+      value: "{{DBN_APP_URL}}/manage/destination/adddestination"
+    - name: Cookie
+      value: ph_phc_f6CDTXiEaUkGmFQWVpM9UKSZrwyKYu3mCippQl0FmvJ_posthog=%7B%22%24device_id%22%3A%22019d632e-9804-7bb1-87e9-daa600800626%22%2C%22distinct_id%22%3A%22b383e4f7-52ca-49e6-94e3-e4651d8823b7%22%2C%22%24sesid%22%3A%5B1775838470863%2C%22019d7836-e44a-7b37-ac31-8aa9827cc112%22%2C1775838356554%5D%2C%22%24epp%22%3Atrue%2C%22%24initial_person_info%22%3A%7B%22r%22%3A%22%24direct%22%2C%22u%22%3A%22http%3A%2F%2Flocalhost%3A3000%2F%22%7D%2C%22%24user_state%22%3A%22identified%22%7D
+    - name: Sec-Fetch-Dest
+      value: empty
+    - name: Sec-Fetch-Mode
+      value: cors
+    - name: Sec-Fetch-Site
+      value: same-origin
+    - name: Priority
+      value: u=0
+    - name: Pragma
+      value: no-cache
+    - name: Cache-Control
+      value: no-cache
+  body:
+    type: json
+    data: '{"connection":{"azureTenantId":"07af3855-b64b-4be9-a62e-4c66201ab1e1","azureClientId":"070aadb3-c776-45d7-b012-770824c9723c","azureClientSecret":"Wlt8Q~Tohpfh1oeA3753xQKNf9-2FLsNP59FJdfh","subscriptionId":"b2034e75-8c9e-4cb9-bc26-dc2ace2d7c3e","resourceGroup":"DataBahn","workspaceName":"LabEnv"}}'
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,6 @@
+name: local
+variables:
+  - name: DBN_APP_URL
+    value: http://localhost:3000
+  - name: DBN_AUTH_TOKEN
+    value: ""

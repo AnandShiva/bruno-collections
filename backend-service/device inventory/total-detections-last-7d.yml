@@ -1,0 +1,22 @@
+info:
+  name: total-detections-last-7d
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{DBN_APP_URL}}/insights/count"
+  headers:
+    - name: Authorization
+      value: Bearer {{DBN_AUTH_TOKEN}}
+  params:
+    - name: query
+      value: min_time:[1733585506000 TO 1776785506000]
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

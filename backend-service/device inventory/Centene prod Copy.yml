@@ -1,0 +1,52 @@
+info:
+  name: Centene prod Copy
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{DBN_APP_URL}}/v2/insights/aggregation"
+  headers:
+    - name: User-Agent
+      value: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:150.0) Gecko/20100101 Firefox/150.0
+    - name: Accept
+      value: application/json, text/plain, */*
+    - name: Accept-Language
+      value: en-US,en;q=0.9
+    - name: Accept-Encoding
+      value: gzip, deflate, br, zstd
+    - name: Referer
+      value: "{{DBN_APP_URL}}/insights/Dashboard"
+    - name: DNT
+      value: "1"
+    - name: Sec-Fetch-Dest
+      value: empty
+    - name: Sec-Fetch-Mode
+      value: cors
+    - name: Sec-Fetch-Site
+      value: same-origin
+    - name: authorization
+      value: Bearer {{DBN_AUTH_TOKEN}}
+    - name: Connection
+      value: keep-alive
+    - name: Cookie
+      value: _clck=cu3mhu%5E2%5Eg5g%5E0%5E2302; ph_phc_f6CDTXiEaUkGmFQWVpM9UKSZrwyKYu3mCippQl0FmvJ_posthog=%7B%22%24device_id%22%3A%22019d6d9c-bf80-735f-ab8b-ccbaec4f1b17%22%2C%22distinct_id%22%3A%22a82c9f4e-e124-4a12-81d5-c635a84b0ea1%22%2C%22%24sesid%22%3A%5B1777061121163%2C%22019dc117-263d-7225-8b32-8fe3faa1d696%22%2C1777061013053%5D%2C%22%24epp%22%3Atrue%2C%22%24initial_person_info%22%3A%7B%22r%22%3A%22%24direct%22%2C%22u%22%3A%22https%3A%2F%2Fapp-cp01-ap01-prod-aws.databahn.app%2F%22%7D%2C%22%24user_state%22%3A%22identified%22%7D
+    - name: Priority
+      value: u=0
+    - name: Pragma
+      value: no-cache
+    - name: Cache-Control
+      value: no-cache
+    - name: TE
+      value: trailers
+  params:
+    - name: groupBy
+      value: source_id
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

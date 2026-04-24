@@ -1,0 +1,7 @@
+info:
+  name: azure_sentinel
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

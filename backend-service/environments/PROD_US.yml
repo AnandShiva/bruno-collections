@@ -1,0 +1,6 @@
+name: PROD_US
+variables:
+  - name: DBN_APP_URL
+    value: https://app.cp-us01-prod01-aws.databahn.app
+  - name: DBN_AUTH_TOKEN
+    value: ""
