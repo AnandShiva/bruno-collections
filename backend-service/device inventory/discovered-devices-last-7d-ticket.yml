@@ -1,0 +1,50 @@
+info:
+  name: discovered-devices-last-7d-ticket
+  type: http
+  seq: 8
+
+http:
+  method: get
+  url: "{{DBN_APP_URL}}/v2/insights/count?query=min_time:[now-7d%20TO%20*]"
+  headers:
+    - name: User-Agent
+      value: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:149.0) Gecko/20100101 Firefox/149.0
+    - name: Accept
+      value: application/json, text/plain, */*
+    - name: Accept-Language
+      value: en-US,en;q=0.9
+    - name: Accept-Encoding
+      value: gzip, deflate, br, zstd
+    - name: Referer
+      value: "{{DBN_APP_URL}}/insights/Dashboard"
+    - name: DNT
+      value: "1"
+    - name: Sec-Fetch-Dest
+      value: empty
+    - name: Sec-Fetch-Mode
+      value: cors
+    - name: Sec-Fetch-Site
+      value: same-origin
+    - name: authorization
+      value: Bearer {{DBN_AUTH_TOKEN}}
+    - name: Connection
+      value: keep-alive
+    - name: Cookie
+      value: _clck=cu3mhu%5E2%5Eg5f%5E0%5E2302; _clsk=jav6a6%5E1776838006225%5E6%5E1%5Ev.clarity.ms%2Fcollect; ph_phc_f6CDTXiEaUkGmFQWVpM9UKSZrwyKYu3mCippQl0FmvJ_posthog=%7B%22%24device_id%22%3A%22019d6d9c-bf80-735f-ab8b-ccbaec4f1b17%22%2C%22distinct_id%22%3A%22a2f26ab7-7a2f-4354-8cc2-8d7e3a07d782%22%2C%22%24sesid%22%3A%5B1776868426284%2C%22019db58e-5db4-7e21-8a7f-b42e2ad9a808%22%2C1776867499439%5D%2C%22%24epp%22%3Atrue%2C%22%24initial_person_info%22%3A%7B%22r%22%3A%22%24direct%22%2C%22u%22%3A%22https%3A%2F%2Fapp-cp01-ap01-prod-aws.databahn.app%2F%22%7D%2C%22%24user_state%22%3A%22identified%22%7D
+    - name: Pragma
+      value: no-cache
+    - name: Cache-Control
+      value: no-cache
+    - name: TE
+      value: trailers
+  params:
+    - name: query
+      value: min_time:[now-7d%20TO%20*]
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
